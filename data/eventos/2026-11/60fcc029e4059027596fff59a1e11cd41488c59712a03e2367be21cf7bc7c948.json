@@ -1,0 +1,9 @@
+{
+  "alias": "LUNA-11",
+  "desde": "cola",
+  "hasta": "curso",
+  "ocurrido": "2026-11-30T14:28:00.000Z",
+  "canal": "prueba_github",
+  "procesado": "2026-11-30T14:32:50.060Z",
+  "run": "46440143242"
+}
