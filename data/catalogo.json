@@ -1,0 +1,20 @@
+{
+  "producto":"Órbita · reservas de un observatorio ficticio",
+  "estados":{"cola":"Pendiente","curso":"En curso","revision":"En revisión","listo":"Listo para entregar","hecho":"Entregada"},
+  "modulos":{"agenda":"Agenda del cielo","reservas":"Reservas de visitas","guia":"Guía de observación"},
+  "sprints":{"lunacion-1":"Lunación I","lunacion-2":"Lunación II","lunacion-3":"Lunación III"},
+  "historias":[
+    {"alias":"LUNA-01","titulo":"Consultar las noches de observación","modulo":"agenda","sprint":"lunacion-1","puntos":3,"inicio":"2026-11-02T12:00:00Z"},
+    {"alias":"LUNA-02","titulo":"Elegir una cúpula para la visita","modulo":"reservas","sprint":"lunacion-1","puntos":5,"inicio":"2026-11-02T12:00:00Z"},
+    {"alias":"LUNA-03","titulo":"Leer la guía para ver Saturno","modulo":"guia","sprint":"lunacion-1","puntos":2,"inicio":"2026-11-03T12:00:00Z"},
+    {"alias":"LUNA-04","titulo":"Cambiar el turno de un telescopio","modulo":"reservas","sprint":"lunacion-1","puntos":5,"inicio":"2026-11-04T12:00:00Z"},
+    {"alias":"LUNA-05","titulo":"Marcar una noche de luna nueva","modulo":"agenda","sprint":"lunacion-2","puntos":3,"inicio":"2026-11-09T12:00:00Z"},
+    {"alias":"LUNA-06","titulo":"Preparar un itinerario de constelaciones","modulo":"guia","sprint":"lunacion-2","puntos":5,"inicio":"2026-11-09T12:00:00Z"},
+    {"alias":"LUNA-07","titulo":"Reservar una visita de grupo","modulo":"reservas","sprint":"lunacion-2","puntos":8,"inicio":"2026-11-11T12:00:00Z"},
+    {"alias":"LUNA-08","titulo":"Filtrar sesiones con cielo oscuro","modulo":"agenda","sprint":"lunacion-2","puntos":3,"inicio":"2026-11-12T12:00:00Z"},
+    {"alias":"LUNA-09","titulo":"Consultar la ficha de una nebulosa","modulo":"guia","sprint":"lunacion-3","puntos":2,"inicio":"2026-11-18T12:00:00Z"},
+    {"alias":"LUNA-10","titulo":"Añadir un recordatorio de lluvia de estrellas","modulo":"agenda","sprint":"lunacion-3","puntos":3,"inicio":"2026-11-18T12:00:00Z"},
+    {"alias":"LUNA-11","titulo":"Consultar el aforo de la terraza","modulo":"reservas","sprint":"lunacion-3","puntos":3,"inicio":"2026-11-23T12:00:00Z"},
+    {"alias":"LUNA-12","titulo":"Reservar una noche de observación","modulo":"reservas","sprint":"lunacion-3","puntos":5,"inicio":"2026-11-23T12:00:00Z"}
+  ]
+}

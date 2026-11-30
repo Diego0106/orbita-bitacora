@@ -1,0 +1,30 @@
+name: Recibir transición de Jira
+on:
+  workflow_dispatch:
+    inputs:
+      alias:
+        description: Alias público del catálogo (LUNA-01 a LUNA-12)
+        type: string
+        required: true
+      desde:
+        description: Estado de origen (cola, curso, revision, listo, hecho)
+        type: string
+        required: true
+      hasta:
+        description: Estado de destino (cola, curso, revision, listo, hecho)
+        type: string
+        required: true
+      ocurrido:
+        description: Fecha ISO 8601 con zona y precisión de milisegundos
+        type: string
+        required: true
+permissions: {}
+jobs:
+  movimiento:
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/registrar.yml
+    with:
+      canal: regla_jira

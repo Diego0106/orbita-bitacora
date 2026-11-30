@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#101922">
+<title>Órbita | Flujo de historias</title><link rel="icon" href="./orbita.svg"><link rel="stylesheet" href="./estilos.css"><script defer src="./tablero.js"></script>
+</head>
+<body>
+<header class="mast"><div class="wrap nav"><a class="brand" href="#flujo"><img src="./orbita.svg" width="40" height="40" alt="">Órbita</a><nav aria-label="Secciones"><a href="#flujo">Flujo</a><a href="#historias">Historias</a><a href="#arquitectura">Arquitectura</a></nav><a class="repo" href="https://github.com/Diego0106/orbita-bitacora">Repositorio ↗</a></div></header>
+<main class="wrap">
+<div id="aviso" role="status" aria-live="polite">Cargando el registro…</div>
+<section id="seccion-flujo" class="vista">
+<div class="intro"><div><p class="eyebrow">OBSERVATORIO FICTICIO / ENTREGA DE PRODUCTO</p><h1>Flujo de historias</h1><p>Movimientos del equipo que construye la web de reservas del observatorio.</p></div><div class="fecha"><span class="pulso"></span><span>Último cálculo <strong id="corte">—</strong></span></div></div>
+<div class="filtros"><label>Sprint <select id="sprint"><option value="">Todos los sprints</option></select></label><label>Módulo <select id="modulo"><option value="">Todos los módulos</option></select></label><span id="seleccion"></span></div>
+<div id="kpis" class="kpis"></div>
+<div class="paneles"><article class="panel"><div class="cab"><h2>Distribución actual</h2><span>Historias</span></div><div id="barras"></div></article>
+<article class="panel"><div class="cab"><h2>Origen del historial</h2><span>Transiciones</span></div><div id="fuentes"></div><p class="pie">La regla de Jira y la prueba manual de GitHub tienen entradas independientes.</p></article></div>
+<article class="panel"><div class="cab"><h2>Últimos movimientos</h2><a href="#historias">Explorar historias →</a></div><div id="actividad"></div></article>
+</section>
+<section id="seccion-historias" class="vista" hidden>
+<div class="intro"><div><p class="eyebrow">REGISTRO POR HISTORIA</p><h1>Historias</h1><p>Abre una historia para seguir sus visitas a cada estado y rastrear sus movimientos.</p></div></div>
+<div class="explorar"><div class="panel lista"><label>Elegir historia <select id="historia"></select></label><dl id="detalle"></dl></div><article class="panel"><div class="cab"><h2>Historial de la historia</h2></div><div id="historial"></div></article></div>
+<article class="panel"><div class="cab"><h2>Intervalos en cada estado</h2><span>Horas corridas</span></div><div id="intervalos"></div></article>
+</section>
+<section id="seccion-arquitectura" class="vista" hidden>
+<div class="intro"><div><p class="eyebrow">DEL TABLERO A LA PUBLICACIÓN</p><h1>Arquitectura</h1><p>Jira envía cuatro campos. Git conserva el historial y GitHub Pages sirve la vista calculada.</p></div></div>
+<div class="ruta">
+<article><small>01 / JIRA</small><h2>Cambio de estado</h2><p>Una persona mueve una historia ficticia. Una regla de proyecto escucha la transición y comprueba la historia y su etiqueta de demo.</p></article>
+<article><small>02 / JIRA AUTOMATION</small><h2>Evento mínimo</h2><p>La regla convierte los estados en códigos públicos, asigna un alias del catálogo y toma la hora del cambio. Envía un POST autenticado por HTTPS a GitHub.</p></article>
+<article><small>03 / GITHUB ACTIONS</small><h2>Validación</h2><p>El workflow de Jira valida el alias, el par de estados y la fecha UTC. La entrada de pruebas registra su propia procedencia.</p></article>
+<article><small>04 / GIT</small><h2>Registro duradero</h2><p>Cada transición nueva produce un archivo y un commit. Una huella del alias, origen, destino e instante hace que reenviar el evento sea seguro.</p></article>
+<article><small>05 / RUNNER DE GITHUB</small><h2>Modelo analítico</h2><p>El runner lee la última revisión, combina el catálogo y los eventos, ordena por hora de origen y calcula estado, intervalos y métricas. Los huecos se marcan.</p></article>
+<article><small>06 / GITHUB PAGES</small><h2>Lectura pública</h2><p>GitHub despliega HTML, JSON y CSV. Una pestaña abierta consulta el nuevo cálculo cada 30 segundos. La cola y el despliegue añaden latencia.</p></article>
+</div>
+<article class="panel"><div class="cab"><h2>Modelo descargable</h2></div><div class="descargas">
+<a href="./historias.csv" download>Historias <small>Una fila por alias · CSV ↓</small></a><a href="./transiciones.csv" download>Transiciones <small>Un movimiento único · CSV ↓</small></a><a href="./intervalos.csv" download>Intervalos <small>Una visita a un estado · CSV ↓</small></a><a href="./datos.json" download>Modelo completo <small>Catálogos y revisión · JSON ↓</small></a></div></article>
+<p class="notas">El ciclo abarca desde la primera entrada a En curso hasta la última entrega de una historia actualmente entregada y con historial continuo. Un intervalo abierto se mide al corte. Las fechas representan tiempo transcurrido. Sprint, módulo y puntos pertenecen al catálogo ficticio.</p>
+<a href="https://github.com/Diego0106/orbita-bitacora#conectar-jira" class="link">Configuración de la regla, permisos y recuperación ↗</a>
+</section>
+</main><footer class="wrap"><span>Órbita · Datos de demostración</span><a href="https://github.com/Diego0106/orbita-bitacora/actions">Ejecuciones de GitHub Actions ↗</a></footer>
+</body></html>

@@ -1,0 +1,29 @@
+name: Registrar y publicar
+on:
+  workflow_call:
+    inputs:
+      canal:
+        required: true
+        type: string
+permissions: {}
+jobs:
+  registrar:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Validar y guardar evento
+        env:
+          CANAL: ${{ inputs.canal }}
+        run: python3 scripts/registrar.py
+  publicar:
+    needs: registrar
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/publicar.yml
